@@ -4,9 +4,11 @@ The repository includes a main-branch release workflow. Update `release.json`
 with a new version and its release-notes path, then push to `main`, or use
 **Actions → Publish Windows release → Run workflow** for an unpublished version.
 The workflow restores dependencies, builds, tests, packages, creates a draft,
-uploads the ZIP/checksum, and publishes after both uploads complete. It rejects
-an existing version rather than overwriting assets. If a run fails after draft
-creation, inspect that draft before retrying. Only this job receives contents
+uploads the ZIP/checksum, and publishes after both uploads complete. For an
+existing version, it only adds missing assets and verifies matching existing
+digests; it never overwrites a different asset, changes the tag, or replaces
+existing release notes. A failed draft can be completed by retrying. Immutable
+releases require a new version. Only this job receives contents
 write permission; it uses GitHub's short-lived workflow token.
 
 Manual publishing is also available:
