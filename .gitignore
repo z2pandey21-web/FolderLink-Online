@@ -1,0 +1,20 @@
+# Generated applications, dependencies, archives, and local test fixtures
+*.exe
+*.dll
+*.zip
+*.nupkg
+*.partial
+/work/
+/dist/
+/tests/.tmp/
+*.user
+*.suo
+.vs/
+.DS_Store
+Thumbs.db
+# Credentials and local settings must never be committed
+.env
+.env.*
+!.env.example
+*.pfx
+*.key

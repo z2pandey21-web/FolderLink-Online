@@ -1,0 +1,2 @@
+# Explicit empty config keeps FolderLink independent of existing user tunnels.
+{}

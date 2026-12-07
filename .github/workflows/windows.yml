@@ -1,0 +1,43 @@
+name: Windows build and tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Restore pinned dependencies
+        shell: pwsh
+        run: ./Restore-Dependencies.ps1
+      - name: Build application
+        shell: pwsh
+        run: ./source/Build.ps1
+      - name: Test local server with generated files
+        run: node ./tests/server.test.cjs
+      - name: Package portable app
+        shell: pwsh
+        run: ./Package.ps1 -SkipRestore
+      - name: Upload Windows ZIP and checksum
+        uses: actions/upload-artifact@v7
+        with:
+          name: FolderLink-Online-Windows
+          path: |
+            dist/FolderLink-Online-Windows.zip
+            dist/FolderLink-Online-Windows.zip.sha256
+          if-no-files-found: error
+          retention-days: 14
