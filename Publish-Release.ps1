@@ -17,7 +17,13 @@ $headers = @{
     'X-GitHub-Api-Version' = '2026-03-10'
 }
 $api = 'https://api.github.com/repos/' + $env:GITHUB_REPOSITORY
-$existing = @(Invoke-RestMethod -Uri ($api + '/releases') -Headers $headers) | Where-Object tag_name -eq $release.tag | Select-Object -First 1
+$allReleases = Invoke-RestMethod -Uri ($api + '/releases') -Headers $headers
+$existing = $null
+foreach ($candidate in $allReleases) {
+    if ($candidate.tag_name -ne $release.tag) { continue }
+    if (-not $candidate.draft) { $existing = $candidate; break }
+    if (-not $existing) { $existing = $candidate }
+}
 $body = @{
     tag_name = $release.tag
     target_commitish = $env:GITHUB_SHA

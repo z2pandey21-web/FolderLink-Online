@@ -36,6 +36,9 @@ jobs:
       - name: Package app
         shell: pwsh
         run: ./Package.ps1 -SkipRestore
+      - name: Check existing-release handling without network
+        shell: pwsh
+        run: ./tests/release.test.ps1
       - name: Upload assets and publish release
         shell: pwsh
         env:
