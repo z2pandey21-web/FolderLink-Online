@@ -1,5 +1,7 @@
 # FolderLink
 
+[Download for Windows](https://github.com/z2pandey21-web/FolderLink-Online/releases/latest) · [About the project](ABOUT.md)
+
 A portable Windows app that shares a chosen folder through a local IP link or
 a temporary public HTTPS link. Scan its QR code on a phone to browse files,
 download them, or stream media supported by your browser.
@@ -25,7 +27,7 @@ Internet access is required for online sharing.
 
 ## Use the app
 
-1. Download a packaged ZIP from this repository's **Releases** section when a release is available.
+1. Download **FolderLink-Online-Windows.zip** from [Releases](https://github.com/z2pandey21-web/FolderLink-Online/releases/latest).
 2. Extract the entire archive. Keep `tools` beside `FolderLink-Online.exe`.
 3. Open `FolderLink-Online.exe` and choose a folder. Sharing starts locally.
    You can also cancel the picker, paste a folder path, and click **Start sharing**.

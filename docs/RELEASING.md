@@ -1,5 +1,16 @@
 # Publishing a release
 
+The repository includes a main-branch release workflow. Update `release.json`
+with a new version and its release-notes path, then push to `main`, or use
+**Actions → Publish Windows release → Run workflow** for an unpublished version.
+The workflow restores dependencies, builds, tests, packages, creates a draft,
+uploads the ZIP/checksum, and publishes after both uploads complete. It rejects
+an existing version rather than overwriting assets. If a run fails after draft
+creation, inspect that draft before retrying. Only this job receives contents
+write permission; it uses GitHub's short-lived workflow token.
+
+Manual publishing is also available:
+
 1. Start from the intended revision on `main` and check that Windows CI passed.
 2. Run `Restore-Dependencies.ps1`, `source/Build.ps1`, and the server tests.
 3. Run `Package.ps1 -SkipRestore`. Inspect the ZIP and retain its `.sha256` file.
